@@ -23,9 +23,12 @@ export function screenToComplex(cam, canvas, clientX, clientY) {
   const uy = (fy - 0.5 * canvas.height) / minDim;
   const co = Math.cos(cam.rotation);
   const s = Math.sin(cam.rotation);
-  // Mesma matriz do shader: mat2(co, -s, s, co) * uv
-  const rx = co * ux - s * uy;
-  const ry = s * ux + co * uy;
+  // Precisa ser EXATAMENTE a mesma matriz do shader. Em GLSL, mat2(co,-s,s,co)
+  // é column-major, ou seja, a matriz [[co, s], [-s, co]]. Se aqui usarmos a
+  // transposta, a conversão dedo->fractal gira ao contrário do desenho e o
+  // arraste "perde a referência" depois de qualquer rotação.
+  const rx = co * ux + s * uy;
+  const ry = -s * ux + co * uy;
   return [cam.center[0] + rx * cam.scale, cam.center[1] + ry * cam.scale];
 }
 
