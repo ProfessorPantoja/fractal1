@@ -22,6 +22,7 @@ export const FORMULAS = [
       { id: 'power', name: 'Potência', min: 2, max: 8, step: 0.001, value: 2 },
     ],
     step: `return cpow(z, p_power) + c;`,
+    dsKind: 'plain', // alta precisão (zoom profundo) quando potência = 2
   },
   {
     id: 'julia',
@@ -34,6 +35,7 @@ export const FORMULAS = [
       { id: 'cI', name: 'C imaginário', min: -2, max: 2, step: 0.0001, value: 0.156 },
     ],
     step: `return cpow(z, p_power) + c;`,
+    dsKind: 'plain',
   },
   {
     id: 'burningship',
@@ -44,6 +46,7 @@ export const FORMULAS = [
       { id: 'power', name: 'Potência', min: 2, max: 8, step: 0.001, value: 2 },
     ],
     step: `vec2 a = vec2(abs(z.x), abs(z.y)); return cpow(a, p_power) + c;`,
+    dsKind: 'abs',
   },
   {
     id: 'tricorn',
@@ -54,6 +57,7 @@ export const FORMULAS = [
       { id: 'power', name: 'Potência', min: 2, max: 8, step: 0.001, value: 2 },
     ],
     step: `return cpow(vec2(z.x, -z.y), p_power) + c;`,
+    dsKind: 'conj',
   },
 ];
 

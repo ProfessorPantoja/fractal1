@@ -21,6 +21,10 @@ No desktop: arrastar com o mouse (pan), roda do mouse (zoom).
 - **Cores:** 6 paletas com *smooth coloring* (degradê liso, sem anéis duros)
 - **Variação e deslocamento de cor** ajustáveis
 - **Iterações** ajustáveis (nível de detalhe)
+- **Zoom profundo** — precisão estendida (emulação de "double" na GPU, ~46 bits)
+  que liga automaticamente em mergulhos fundos para o fractal não virar borrão
+  (fórmulas de potência 2: Mandelbrot, Julia, Burning Ship, Tricorn)
+- **Iterações automáticas** — sobem com o zoom para revelar mais detalhe
 - **Resolução adaptativa** — fluido ao mexer, nítido ao parar
 - **Aleatorizar parâmetros** para descobrir formas novas
 - **Salvar imagem** (PNG)
@@ -62,4 +66,5 @@ Os sliders, o ajuste fino e o shader se ajustam sozinhos.
 - Presets de parâmetros salvos/compartilháveis
 - Bookmarks de posições favoritas
 - Animação de zoom automático (fly-through)
-- Zoom profundo (precisão estendida) para mergulhos mais fundos
+- Perturbação + aproximação por série (zoom ainda mais profundo, estilo Ultra Fractal)
+- Atalhos de teclado no desktop (girar, zoom, ajuste fino)

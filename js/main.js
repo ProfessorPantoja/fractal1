@@ -170,3 +170,6 @@ resize();
 rebuildPanel();
 requestRender();
 frame();
+
+// Gancho leve para inspeção/testes (não afeta o uso normal).
+window.__fractal = { state, renderer, requestRender };
