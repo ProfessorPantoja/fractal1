@@ -18,7 +18,20 @@ export function attachInput(canvas, state, { onChange, onInteractStart, onIntera
   let prevSingle = null;      // arrastar com 1 dedo / mouse
   let lastTapTime = 0;
 
+  // Rotação só "engata" depois de uma torção deliberada dos dedos, para que a
+  // pinça de zoom não gire o fractal sem querer.
+  let gestureStartAng = 0;
+  let rotEngaged = false;
+  const ROT_DEADZONE = 0.18; // ~10 graus
+
   function changed() { onChange(); }
+
+  // Normaliza diferença de ângulo para o intervalo [-π, π].
+  function normAngle(a) {
+    while (a > Math.PI) a -= 2 * Math.PI;
+    while (a < -Math.PI) a += 2 * Math.PI;
+    return a;
+  }
 
   function midDistAngle(a, b) {
     const mx = (a.clientX + b.clientX) / 2;
@@ -42,6 +55,8 @@ export function attachInput(canvas, state, { onChange, onInteractStart, onIntera
     active = true;
     if (e.touches.length === 2) {
       prevTouches = midDistAngle(e.touches[0], e.touches[1]);
+      gestureStartAng = prevTouches.ang;
+      rotEngaged = false;
       prevSingle = null;
     } else if (e.touches.length === 1) {
       const t = e.touches[0];
@@ -66,7 +81,13 @@ export function attachInput(canvas, state, { onChange, onInteractStart, onIntera
       // Âncora = ponto sob o MEIO dos dedos na posição anterior.
       const anchor = screenToComplex(state.camera, canvas, prevTouches.mx, prevTouches.my);
       state.camera.scale = clampScale(state.camera.scale * (prevTouches.dist / Math.max(cur.dist, 1e-6)));
-      state.camera.rotation -= (cur.ang - prevTouches.ang);
+      // Só gira depois que a torção total passar da zona morta (evita giro acidental no zoom).
+      if (!rotEngaged && Math.abs(normAngle(cur.ang - gestureStartAng)) > ROT_DEADZONE) {
+        rotEngaged = true;
+      }
+      if (rotEngaged) {
+        state.camera.rotation -= normAngle(cur.ang - prevTouches.ang);
+      }
       keepAnchor(anchor, cur.mx, cur.my);
       prevTouches = cur;
       changed();

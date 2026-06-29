@@ -39,7 +39,7 @@ export const FORMULAS = [
     id: 'burningship',
     name: 'Burning Ship',
     mapping: 'mandelbrot',
-    defaultView: { center: [-0.45, -0.5], scale: 0.7, rotation: Math.PI },
+    defaultView: { center: [-0.5, -0.5], scale: 0.65, rotation: 0 },
     params: [
       { id: 'power', name: 'Potência', min: 2, max: 8, step: 0.001, value: 2 },
     ],
